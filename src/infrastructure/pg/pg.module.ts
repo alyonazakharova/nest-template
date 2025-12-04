@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Config } from '../config/config';
 import { Environment } from '../config/enum';
+import { User } from 'src/domain/user/repository';
 
 @Module({
     imports: [
@@ -15,7 +16,7 @@ import { Environment } from '../config/enum';
                 password: config.pg.password,
                 database: config.pg.dbName,
                 // autoLoadEntities: true,
-                entities: [__dirname + '/**/*.entity{.ts,.js}'],
+                entities: [User],
                 synchronize: config.env !== Environment.PRODUCTION,
                 logging: config.env === Environment.DEVELOPMENT,
             }),
