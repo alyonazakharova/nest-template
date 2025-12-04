@@ -6,8 +6,6 @@ export const plainConfig: Config = {
     env: process.env.ENV as Environment,
     logLevel: process.env.LOG_LEVEL as LogLevel,
     port: Number(process.env.PORT),
-    jwtAccessSecret: process.env.JWT_ACCESS_SECRET!,
-    jwtRefreshSecret: process.env.JWT_REFRESH_SECRET!,
     pg: {
         host: process.env.PG_HOST!,
         port: Number(process.env.PG_PORT),
@@ -17,5 +15,9 @@ export const plainConfig: Config = {
     },
     mongo: {
         url: process.env.MONGO_URL!,
+    },
+    jwtSecrets: {
+        access: process.env.JWT_ACCESS_SECRET!,
+        refresh: process.env.JWT_REFRESH_SECRET!,
     },
 };
